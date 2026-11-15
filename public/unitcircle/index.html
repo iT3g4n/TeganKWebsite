@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unit Circle Practice</title>
+  <meta name="description" content="Practice the unit circle: exact trig values, angles, coordinates and a timed fill-in challenge.">
+  <link rel="canonical" href="https://tegank.org/unitcircle/">
+  <meta property="og:title" content="Unit Circle Practice">
+  <meta property="og:description" content="Drill exact trig values, angles and coordinates on the unit circle.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tegank.org/unitcircle/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M16 16l6.4-6.4' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="vendor/liquid-glass/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/exact.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="vendor/liquid-glass/refraction.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 12l6.1-6.1"/><circle cx="18.1" cy="5.9" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-values" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l6-6"/><path d="M18 6v6" stroke-dasharray="1.4 2"/><circle cx="18" cy="6" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-angles" viewBox="0 0 24 24"><path d="M3.5 19.5h17"/><path d="M3.5 19.5 15.5 5.5"/><path d="M10.5 19.5a7 7 0 0 0-2.3-5.2"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4"/></symbol>
+    <symbol id="i-fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.3 2.15"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1"/></symbol>
+    <symbol id="i-study" viewBox="0 0 24 24"><path d="M12 6.6C10.1 5.2 7.4 4.6 4 4.8v13.4c3.4-.2 6.1.4 8 1.8 1.9-1.4 4.6-2 8-1.8V4.8c-3.4-.2-6.1.4-8 1.8z"/><path d="M12 6.6V20"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h1.5M11 16.5h9"/><circle cx="15.8" cy="7.5" r="2.5"/><circle cx="8.2" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.2c-3.7 0-6.4-2.6-6.4-6.2 0-3.4 2.5-5.6 3.9-7.9.4 1.9 1.4 3.1 2.6 3.7-.2-3.3 1.2-6 3.5-8.1.3 3.5 4.7 6.3 4.7 11.6 0 4-3.1 6.9-8.3 6.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M9 5.5h10.2a1.8 1.8 0 0 1 1.8 1.8v9.4a1.8 1.8 0 0 1-1.8 1.8H9L3 12z"/><path d="m11.8 9.3 5.4 5.4M17.2 9.3l-5.4 5.4"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.2v4l2.6 2.6M9.4 2.6h5.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13.2 6.2 19 12l-5.8 5.8"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.5v4.2h-4.2"/></symbol>
+  </svg>
+
+  <header class="toolbar glass" data-refract>
+    <div class="brand">
+      <svg class="i brand-mark"><use href="#i-logo"/></svg>
+      <div class="brand-text">
+        <h1 class="brand-title">Unit Circle</h1>
+        <p class="brand-sub" id="mode-sub">Angle → value</p>
+      </div>
+    </div>
+    <div class="toolbar-trail">
+      <div class="segmented" id="input-toggle" role="radiogroup" aria-label="Answer with">
+        <button type="button" role="radio" data-val="choices" aria-checked="true">Choices</button>
+        <button type="button" role="radio" data-val="typed" aria-checked="false">Typed</button>
+      </div>
+      <button type="button" class="icon-btn" id="settings-btn" popovertarget="settings" aria-label="Settings" aria-haspopup="dialog">
+        <svg class="i"><use href="#i-sliders"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="scroll-edge" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <section class="card circle-card" aria-label="Unit circle">
+      <div class="circle" id="circle">
+        <div class="circle-base" id="circle-base"></div>
+        <svg class="circle-overlay" id="overlay" viewBox="-1.45 -1.45 2.9 2.9" aria-hidden="true"></svg>
+        <div class="circle-labels" id="labels" aria-hidden="true"></div>
+        <div class="knob glass glass-clear" id="knob" data-refract="1.1" data-refract-source="#circle-base" data-refract-magnify="0.05"
+             tabindex="0" role="slider" aria-label="Lens: move it to an angle, then press Enter" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" hidden>
+          <span class="knob-dot"></span>
+        </div>
+      </div>
+    </section>
+    <section class="card panel" id="panel" aria-live="polite"></section>
+  </main>
+
+  <nav class="tabbar glass" id="tabbar" role="tablist" aria-label="Practice mode" data-refract>
+    <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
+    <button type="button" class="tab" role="tab" data-mode="values" aria-selected="true"><svg class="i i--lg"><use href="#i-values"/></svg><span>Values</span></button>
+    <button type="button" class="tab" role="tab" data-mode="angles" aria-selected="false"><svg class="i i--lg"><use href="#i-angles"/></svg><span>Angles</span></button>
+    <button type="button" class="tab" role="tab" data-mode="tap" aria-selected="false"><svg class="i i--lg"><use href="#i-tap"/></svg><span>Tap</span></button>
+    <button type="button" class="tab" role="tab" data-mode="fill" aria-selected="false"><svg class="i i--lg"><use href="#i-fill"/></svg><span>Fill</span></button>
+    <button type="button" class="tab" role="tab" data-mode="study" aria-selected="false"><svg class="i i--lg"><use href="#i-study"/></svg><span>Study</span></button>
+  </nav>
+
+  <div id="settings" class="popover glass glass-text" popover role="dialog" aria-label="Settings" data-refract>
+    <div class="popover-scroll">
+      <div class="pop-head">
+        <h2 class="pop-title">Settings</h2>
+        <button type="button" class="btn btn-plain pop-done" popovertarget="settings" popovertargetaction="hide">Done</button>
+      </div>
+
+      <div class="pop-group">
+        <div class="pop-field">
+          <span class="pop-label" id="lbl-units">Angle units</span>
+          <div class="segmented seg-full" data-seg="units" role="radiogroup" aria-labelledby="lbl-units">
+            <button type="button" role="radio" data-val="rad">Radians</button>
+            <button type="button" role="radio" data-val="deg">Degrees</button>
+            <button type="button" role="radio" data-val="both">Both</button>
+          </div>
+        </div>
+        <div class="pop-field">
+          <span class="pop-label" id="lbl-fns">Practice</span>
+          <div class="chips" data-chips="fns" role="group" aria-labelledby="lbl-fns">
+            <button type="button" data-val="sin">sin</button>
+            <button type="button" data-val="cos">cos</button>
+            <button type="button" data-val="tan">tan</button>
+            <button type="button" data-val="csc">csc</button>
+            <button type="button" data-val="sec">sec</button>
+            <button type="button" data-val="cot">cot</button>
+            <button type="button" data-val="point">(x, y)</button>
+          </div>
+        </div>
+        <div class="pop-field">
+          <span class="pop-label" id="lbl-fam">Angles</span>
+          <div class="chips" data-chips="families" role="group" aria-labelledby="lbl-fam">
+            <button type="button" data-val="sixth">π/6 family</button>
+            <button type="button" data-val="fourth">π/4 family</button>
+            <button type="button" data-val="third">π/3 family</button>
+            <button type="button" data-val="axes">On the axes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pop-group pop-list">
+        <label class="switch-row">
+          <span>Negative and coterminal angles</span>
+          <input type="checkbox" class="switch" role="switch" data-switch="coterminal">
+        </label>
+        <label class="switch-row">
+          <span>Show hints on the circle</span>
+          <input type="checkbox" class="switch" role="switch" data-switch="hints">
+        </label>
+        <label class="switch-row">
+          <span>Next question automatically when right</span>
+          <input type="checkbox" class="switch" role="switch" data-switch="autoNext">
+        </label>
+      </div>
+
+      <div class="pop-group">
+        <div class="pop-field">
+          <span class="pop-label" id="lbl-fill">Fill mode asks for</span>
+          <div class="chips" data-chips="fillFields" role="group" aria-labelledby="lbl-fill">
+            <button type="button" data-val="rad">Radians</button>
+            <button type="button" data-val="deg">Degrees</button>
+            <button type="button" data-val="point">Coordinates</button>
+          </div>
+        </div>
+        <label class="switch-row">
+          <span>Shuffle the order</span>
+          <input type="checkbox" class="switch" role="switch" data-switch="fillShuffle">
+        </label>
+      </div>
+
+      <div class="pop-group">
+        <div class="pop-field">
+          <span class="pop-label" id="lbl-theme">Appearance</span>
+          <div class="segmented seg-full" data-seg="theme" role="radiogroup" aria-labelledby="lbl-theme">
+            <button type="button" role="radio" data-val="system">System</button>
+            <button type="button" role="radio" data-val="light">Light</button>
+            <button type="button" role="radio" data-val="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pop-group pop-list">
+        <button type="button" class="destructive-row" id="reset-scores">Reset scores and best times</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
