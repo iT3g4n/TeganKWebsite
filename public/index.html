@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tegan Kierznowski | Software Developer and Aspiring Quant</title>
-  <meta name="description" content="Tegan Kierznowski is a software developer and aspiring quant, coding since age 12. Senior at TASIS England, open to quant and SWE internships.">
+  <meta name="description" content="Tegan Kierznowski is a software developer, aspiring quant and founder of Sandprint. Senior at TASIS England, open to quant and SWE internships.">
   <link rel="canonical" href="https://tegank.org/">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Tegan Kierznowski">
-  <meta property="og:description" content="Software developer, future quant. Open to quant and software engineering internships.">
+  <meta property="og:description" content="Software developer, future quant, founder of Sandprint. Open to quant and software engineering internships.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://tegank.org/">
   <meta property="og:site_name" content="tegank.org">
   <meta property="og:image" content="https://tegank.org/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tegan Kierznowski: software developer, future quant. A candlestick chart of a coding career trends up from 2020.">
+  <meta property="og:image:alt" content="Tegan Kierznowski: software developer, founder, future quant. A candlestick chart of a coding career trends up from 2020 to founding Sandprint.">
   <meta property="profile:first_name" content="Tegan">
   <meta property="profile:last_name" content="Kierznowski">
   <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,9 @@
       "familyName": "Kierznowski",
       "alternateName": "Tegan K.",
       "url": "https://tegank.org/",
-      "description": "Software developer and aspiring quant, open to quant and software engineering internships.",
+      "description": "Software developer, aspiring quant and founder of Sandprint, open to quant and software engineering internships.",
+      "jobTitle": "Founder and CEO",
+      "worksFor": { "@type": "Organization", "name": "Sandprint", "url": "https://sandprint.org/" },
       "affiliation": { "@type": "HighSchool", "name": "TASIS England" },
       "knowsAbout": ["Software development", "Quantitative finance", "JavaScript", "TypeScript", "Node.js", "React", "Go", "Python", "PostgreSQL", "Docker"],
       "sameAs": ["https://github.com/iT3g4n", "https://www.linkedin.com/in/withtk"]
@@ -96,6 +98,10 @@
         <circle cx="12" cy="10.2" r="2.4"/>
         <path d="M10.9 11.4h2.2l.8 4.8h-3.8Z"/>
       </g>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z M12 6.2a5.8 5.8 0 1 1 0 11.6a5.8 5.8 0 1 1 0-11.6Z"/>
+      <circle style="fill:var(--tone)" cx="12" cy="12" r="3"/>
     </symbol>
     <symbol id="i-robot" viewBox="0 0 24 24">
       <rect x="11.2" y="2.8" width="1.6" height="3.6" rx=".8"/>
@@ -209,13 +215,17 @@
 
       <div class="hero-grid">
         <div class="hero-intro">
-          <p class="hero-lede">Software developer, future quant.</p>
-          <p class="hero-text">I started coding at 12, writing a Discord bot because Fortnite got boring. These days I build VPN infrastructure and backtest trading strategies. I'm 17, a senior at TASIS England, and I'm looking for a quant or software engineering internship.</p>
+          <p class="hero-lede">Software developer, founder, future quant.</p>
+          <p class="hero-text">I started coding at 12, writing a Discord bot because Fortnite got boring. These days I run Sandprint, the penetration testing company I founded, build VPN infrastructure and backtest trading strategies. I'm 17, a senior at TASIS England, and I'm looking for a quant or software engineering internship.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Contact me</a>
             <a class="btn" href="https://github.com/iT3g4n" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
               GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="btn" href="https://sandprint.org" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+              Sandprint<span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
           <p class="status label"><span class="status-dot" aria-hidden="true"></span>Open to internships</p>
@@ -265,6 +275,19 @@
       </article>
 
       <ul class="projects">
+        <li class="project">
+          <div>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Sandprint</h3>
+            <p class="project-kind label">Security company, 2026</p>
+          </div>
+          <div>
+            <p class="project-text">A penetration testing company I founded. We test web apps, networks, cloud accounts, mobile apps and AI chatbots the way an attacker using AI tools would, then report what we found and how to fix it.</p>
+            <p class="project-meta label">
+              <span class="project-stack">Founder and CEO</span>
+              <a class="project-link" href="https://sandprint.org" target="_blank" rel="noopener">Visit site<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </p>
+          </div>
+        </li>
         <li class="project">
           <div>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg>Guildster</h3>
@@ -403,7 +426,14 @@
             <p>I built the desktop app, the servers, the website and the payments myself. It's the tallest candle on the chart.</p>
           </div>
         </li>
-        <li class="story-item story-item--next" id="story-next" tabindex="-1" data-ohlc="88 99 85 97" data-label="Next" data-note="your team here?" data-kind="next">
+        <li class="story-item" id="story-2026-sandprint" tabindex="-1" data-ohlc="88 96 85 94" data-note="Sandprint" data-note-side="below">
+          <div class="story-when"><span class="story-year">2026</span></div>
+          <div>
+            <h3>Founded Sandprint</h3>
+            <p>A penetration testing company for businesses facing attackers who use AI. It's at <a href="https://sandprint.org" target="_blank" rel="noopener">sandprint.org<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+          </div>
+        </li>
+        <li class="story-item story-item--next" id="story-next" tabindex="-1" data-ohlc="94 100 91 99" data-label="Next" data-note="your team here?" data-kind="next">
           <div class="story-when"><span class="story-year">Next</span></div>
           <div>
             <h3>An internship with you?</h3>
@@ -536,7 +566,7 @@
           </li>
           <li class="life-item">
             <p class="life-when"><span class="life-mark">Now</span><span class="life-place label">Senior year</span></p>
-            <p class="life-text">Volleyball, code, maths, and a lot of studying.</p>
+            <p class="life-text">Volleyball, code, maths, running Sandprint, and a lot of studying.</p>
           </li>
         </ol>
 
@@ -600,6 +630,10 @@
           <a class="btn" href="https://github.com/iT3g4n" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
             GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="btn" href="https://sandprint.org" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+            Sandprint<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>
       </div>

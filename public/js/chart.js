@@ -20,6 +20,7 @@ function readMilestones(list) {
       ohlc: parseOhlc(item.dataset.ohlc),
       label: item.dataset.label ?? '',
       note: item.dataset.note ?? '',
+      noteBelow: item.dataset.noteSide === 'below',
       isNext: item.dataset.kind === 'next',
       title: year ? `${year}: ${heading}` : heading,
     });
@@ -48,16 +49,33 @@ function drawCandle(milestone, candle, index, layout) {
   return group;
 }
 
-function drawNote(text, candle, index, count) {
-  const tipY = candle.wick.y - NOTE_GAP;
-  const anchor = index === 0 ? 'start' : index === count - 1 ? 'end' : 'middle';
+function noteAnchor(index, count, below) {
+  if (index === count - 1) return 'end';
+  // On a rising chart the free space under a candle is to its right.
+  return index === 0 || below ? 'start' : 'middle';
+}
+
+function drawNote({ note: text, noteBelow: below }, candle, index, count) {
+  const side = below ? 1 : -1;
+  const tipY = below ? candle.wick.y + candle.wick.height + NOTE_GAP : candle.wick.y - NOTE_GAP;
+  const baseY = tipY + side * 7;
+  const anchor = noteAnchor(index, count, below);
   const offset = { start: -candle.body.width / 2, middle: 0, end: candle.body.width / 2 }[anchor];
   const note = svgEl('g', { class: 'chart-note', style: `--i:${index}` });
-  const label = svgEl('text', { x: candle.center + offset, y: tipY - 12, 'text-anchor': anchor });
+  const label = svgEl('text', { x: candle.center + offset, y: below ? baseY + 17 : baseY - 5, 'text-anchor': anchor });
   label.textContent = text;
-  const pointer = `${candle.center - 4},${tipY - 7} ${candle.center + 4},${tipY - 7} ${candle.center},${tipY}`;
+  const pointer = `${candle.center - 4},${baseY} ${candle.center + 4},${baseY} ${candle.center},${tipY}`;
   note.append(label, svgEl('polygon', { points: pointer }));
   return note;
+}
+
+/** Slides any note that runs past the chart's edge back inside it. */
+function keepNotesInside(svg, width) {
+  svg.querySelectorAll('.chart-note text').forEach((label) => {
+    const box = label.getBBox();
+    const shift = Math.max(0, -box.x) - Math.max(0, box.x + box.width - width);
+    if (shift) label.setAttribute('x', Number(label.getAttribute('x')) + shift);
+  });
 }
 
 function render(svg, milestones, width) {
@@ -73,10 +91,11 @@ function render(svg, milestones, width) {
     .filter(([, label]) => label)
     .map(([c, label]) => Object.assign(svgEl('text', { class: 'chart-label', x: c.center, y: layout.height - 10, 'text-anchor': 'middle' }), { textContent: label }));
   const notes = candles
-    .map((c, i) => (milestones[i].note ? drawNote(milestones[i].note, c, i, candles.length) : null))
+    .map((c, i) => (milestones[i].note ? drawNote(milestones[i], c, i, candles.length) : null))
     .filter(Boolean);
 
   svg.replaceChildren(...grid, ...bars, ...labels, ...notes);
+  keepNotesInside(svg, layout.width);
   return candles;
 }
 
@@ -154,4 +173,6 @@ export function initChart(frame, list) {
     if (event.target === lastAnimated) svg.classList.remove('is-entering');
   });
   new ResizeObserver(draw).observe(frame);
+  // Notes are measured when drawn, which can be before the web font arrives.
+  document.fonts?.ready.then(() => keepNotesInside(svg, drawnWidth));
 }

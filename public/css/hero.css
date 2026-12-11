@@ -134,6 +134,10 @@
   margin-top: var(--s-6);
 }
 
+.hero-actions .btn {
+  padding-inline: 1.1em;
+}
+
 .status {
   display: flex;
   align-items: center;
